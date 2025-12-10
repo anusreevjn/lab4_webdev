@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details Console Output</title>
+</head>
+<body>
+    <h1>Book Data Output</h1>
+    <p>Please open the browser's developer console (F12 or Inspect -> Console) to see the requested details.</p>
+
+    <script>
+        // 1. JSON Data loaded into a JavaScript variable
+        const bookData = {
+            "Books":
+            [
+                {
+                    "title": "The Great Gatsby",
+                    "author": "F. Scott Fitzgerald",
+                    "publicationYear": 1925,
+                    "genres": ["Fiction", "Classics"]
+                },
+                {
+                    "title": "To Kill a Mockingbird",
+                    "author": "Harper Lee",
+                    "publicationYear": 1960,
+                    "genres": ["Fiction", "Coming-of-Age"]
+                }
+            ]
+        };
+
+        console.log("--- Book Details from JSON ---");
+
+        // (a) The title of the first book.
+        const firstBookTitle = bookData.Books[0].title;
+        console.log("a) Title of the first book: " + firstBookTitle);
+
+        // (b) The author of the second book.
+        const secondBookAuthor = bookData.Books[1].author;
+        console.log("b) Author of the second book: " + secondBookAuthor);
+
+        // (c) The genres of all books.
+        console.log("c) Genres of all books:");
+        
+        // Loop through the books and display their genres
+        bookData.Books.forEach((book, index) => {
+            console.log(`   Book ${index + 1} Genres:`, book.genres);
+            
+        });
+
+        console.log("------------------------------");
+
+    </script>
+</body>
+</html>
